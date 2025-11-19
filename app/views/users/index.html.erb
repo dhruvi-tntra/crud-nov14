@@ -1,0 +1,27 @@
+<h1>Users#index</h1>
+<p>Find me in app/views/users/index.html.erb</p>
+<%= link_to 'Create User', new_user_path%>
+<table>
+  <thead>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Age</th>
+    <th>EDit</th>
+    <th>Delete</th>
+  </thead>
+  <tbody>
+    <% @users.each do |user| %>
+      <tr>
+        <td><%= user.name %></td>
+        <td><%= user.email%></td>
+        <td><%= user.age %></td>
+        <td><%= link_to 'Edit User', edit_user_path(user)%></td>
+        <td><%= link_to "Delete", user_path(user), 
+          data: { 
+            turbo_method: :delete,
+            confirm: 'Are you sure?' }%>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
