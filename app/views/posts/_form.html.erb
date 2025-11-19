@@ -1,0 +1,20 @@
+<%= form_with model: @post do |form| %>
+	<% if @post.errors.any? %>
+		<div class="error-messages" style="color: red; padding: 10px; border: 1px solid red; margin-bottom: 15px;">
+		<h4><%= pluralize(@post.errors.count, "error") %> prohibited this record from being saved:</h4>
+
+		<ul>
+			<% @post.errors.full_messages.each do |message| %>
+			<li><%= message %></li>
+			<% end %>
+		</ul>
+		</div>
+	<% end %>
+	<%= form.label :name %>
+	<%= form.text_field :name%><br><br>
+
+	<%= form.label :details %>
+	<%= form.text_field :details %><br><br>
+
+	<%= form.submit 'SUBMIT' %>
+<% end %>
