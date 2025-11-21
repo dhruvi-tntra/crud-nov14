@@ -1,0 +1,24 @@
+<h1>Employees#index</h1>
+<p>Find me in app/views/employees/index.html.erb</p>
+<table>
+	<thead>
+		<th>Name</th>
+		<th>Email</th>
+		<th>Edit</th>
+		<th>Delete</th>
+	</thead>
+	<tbody>
+        <% @employees.each do |employee| %>
+		    <tr>
+				<td><%= employee.name %></td>
+				<td><%= employee.email %></td>
+				<td><%= link_to 'EDIT', edit_employee_path(employee) %></td>
+				<td><%= link_to 'Destroy', employee_path(employee),
+                    data: { turbo_method: :delete, turbo_comfirm: 'Are you sure?'}
+                %></td>
+
+    		</tr>
+        <% end %>
+	</tbody>
+</table>
+<%= link_to 'Create New', new_employee_path%>

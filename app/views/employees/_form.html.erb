@@ -1,0 +1,12 @@
+<%= form_with model: @employee do |form| %>
+  <% if form.object.errors.any? %>
+    <p class="error-messages" style = 'color: red'><%= form.object.errors.full_messages %></p>
+  <% end %>
+  <%= form.label :name %>
+  <%= form.text_field :name %>
+
+  <%= form.label :email %>
+  <%= form.text_field :email %>
+
+	<%= form.submit 'Submit'%>
+<% end %>
