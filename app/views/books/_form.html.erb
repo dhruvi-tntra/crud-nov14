@@ -1,0 +1,15 @@
+<%= form_with model: @book do |form| %>
+	<%= form.label :name %>
+	<%= form.text_field :name %>
+	<% if form.object.errors.any? %>
+		<span style= 'color:red;' ><%= form.object.errors[:name].first %></span>
+	<% end %><br/>
+
+	<%= form.label :description %>
+	<%= form.text_field :description %>
+	<% if form.object.errors.any? %>
+		<span style= 'color:red;' ><%= form.object.errors[:description].first %></span>
+	<% end %><br/>
+
+	<%= form.submit 'Submit' %>
+<% end %>
