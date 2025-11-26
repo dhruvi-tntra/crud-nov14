@@ -1,0 +1,26 @@
+<h1>Stores#index</h1>
+<p>Find me in app/views/stores/index.html.erb</p>
+<table>
+  <thead>
+    <th>Name</th>
+    <th>Description</th>
+    <th>Edit</th>
+    <th>Show</th>
+    <th>Delete</th>
+  </thead>
+
+  <tbody>
+    <% @stores.each do |store| %>
+      <tr>
+        <td><%= store.name %></td>
+        <td><%= store.description %></td>
+        <td><%= link_to 'Edit', edit_store_path(store) %></td>
+        <td><%= link_to 'Show', store_path(store) %></td>
+        <td><%= link_to 'Delete', store_path(store), 
+          data: { turbo_method: :delete, confirm: 'Are you sure?' } 
+        %></td>
+      </tr>
+    <% end %>
+  </tbody>
+  <%= link_to 'Create', new_store_path %>
+</table>
