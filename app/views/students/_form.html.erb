@@ -1,0 +1,10 @@
+<%= form_with model: @student do |form| %>
+  <%= form.label :name%>
+  <%= form.text_field :name%>
+
+  <%= form.label :surname%>
+  <%= form.text_field :surname%>
+
+  <%= form.submit 'Submit'%>
+
+<% end %>

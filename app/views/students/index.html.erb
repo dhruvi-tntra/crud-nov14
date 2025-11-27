@@ -1,0 +1,24 @@
+<h1>Students#index</h1>
+<p>Find me in app/views/students/index.html.erb</p>
+<table>
+	<thead>
+		<th>Name</th>
+		<th>Surname</th>
+		<th>Edit</th>
+		<th>Delete</th>
+	</thead>
+
+	<tbody>
+		<tr>
+			<% @students.each do |student| %>
+				<td><%= student.name %></td>
+				<td><%= student.surname %></td>
+				<td><%= link_to 'Edit', edit_student_path(student) %></td>
+				<td><%= link_to 'Delete', student_path(student), data: 
+					{ turbo_method: :delete, confirm: 'Are you sure?' } 
+				%></td>
+			<% end %>
+		</tr>
+		<%= link_to 'Create', new_student_path %>
+	<tbody>
+</table>
